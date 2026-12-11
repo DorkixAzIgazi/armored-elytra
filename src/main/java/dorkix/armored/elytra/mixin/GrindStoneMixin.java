@@ -87,8 +87,8 @@ public abstract class GrindStoneMixin extends AbstractContainerMenu {
     // target GrindstoneMenu's result slot
     @Mixin(targets = "net/minecraft/world/inventory/GrindstoneMenu$4")
     public static abstract class ResultSlotMixin extends Slot {
-        public ResultSlotMixin(Container inventory, int slot, int x, int y) {
-            super(inventory, slot, x, y);
+        public ResultSlotMixin(Container inventory, int slot, int x, int y, Slot.Section section) {
+            super(inventory, slot, x, y, section);
         }
 
         @Shadow(aliases = "this$0")

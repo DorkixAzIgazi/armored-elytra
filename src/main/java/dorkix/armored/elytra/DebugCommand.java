@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -26,7 +27,6 @@ import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.equipment.trim.TrimPattern;
 import net.minecraft.world.item.equipment.trim.TrimPatterns;
 
@@ -57,7 +57,7 @@ public class DebugCommand {
   public static void register() {
     CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
       dispatcher.register(Commands.literal("ae_debug")
-          .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+          .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
           .then(Commands.literal("spawn_all")
               .executes(DebugCommand::spawnAll)));
     });
